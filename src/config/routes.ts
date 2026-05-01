@@ -11,7 +11,7 @@ export const routes = {
   calendars: '/calendars',
   calendarsCreate: '/calendars/create',
   luma: {
-    events: '/luma/events',
+    events: '/events/browse',
     createEvent: '/luma/create-event',
     eventDetail: '/luma/event-detail',
   },

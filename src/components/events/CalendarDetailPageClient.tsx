@@ -750,7 +750,7 @@ function ErrorState({ message }: { message: string }) {
       style={{
         padding: 28,
         borderRadius: 24,
-        background: '#fff',
+        background: 'var(--events-card-bg)',
         border: '1px solid rgba(255,101,132,0.12)',
         boxShadow: '0 18px 42px rgba(17,39,45,0.06)',
       }}
@@ -766,7 +766,7 @@ function ErrorState({ message }: { message: string }) {
           padding: '12px 16px',
           borderRadius: 14,
           background: '#111827',
-          color: '#fff',
+          color: 'var(--surface-color)',
           textDecoration: 'none',
           fontWeight: 800,
         }}
@@ -796,7 +796,7 @@ function CalendarHeader({ calendar }: { calendar: OwnerCalendar }) {
             height: isMobile ? 56 : 64,
             borderRadius: isMobile ? 18 : 22,
             background: buildCalendarGradient(calendar.tint_color),
-            color: '#fff',
+            color: 'var(--surface-color)',
             display: 'grid',
             placeItems: 'center',
             fontSize: isMobile ? '1.1rem' : '1.3rem',
@@ -890,7 +890,7 @@ function EventsTab({
               height: 32,
               borderRadius: '50%',
               border: '1px solid rgba(148,163,184,0.18)',
-              background: '#fff',
+              background: 'var(--events-card-bg)',
               display: 'grid',
               placeItems: 'center',
               color: '#6b7280',
@@ -943,7 +943,7 @@ function EventsTab({
                   onClick={() => onTimelineFilterChange(value)}
                   style={{
                     border: 'none',
-                    background: isActive ? '#fff' : 'transparent',
+                    background: isActive ? 'var(--events-card-bg)' : 'transparent',
                     color: isActive ? '#111827' : '#9ca3af',
                     padding: '10px 16px',
                     borderRadius: 10,
@@ -967,7 +967,7 @@ function EventsTab({
           style={{
             padding: 30,
             borderRadius: 24,
-            background: '#fff',
+            background: 'var(--events-card-bg)',
             border: '1px dashed rgba(148,163,184,0.2)',
             color: '#6b7280',
           }}
@@ -1036,7 +1036,7 @@ function EventsTab({
                             gap: 18,
                             padding: isMobile ? 16 : 20,
                             borderRadius: isMobile ? 20 : 24,
-                            background: '#fff',
+                            background: 'var(--events-card-bg)',
                             border: '1px solid rgba(148,163,184,0.16)',
                             boxShadow: '0 14px 36px rgba(17,39,45,0.05)',
                           }}
@@ -1242,7 +1242,7 @@ function PeopleTab({
                     background: person.kind === 'owner' ? 'linear-gradient(135deg, #fda4af, #60a5fa)' : 'linear-gradient(135deg, #99f6e4, #0e7678)',
                     display: 'grid',
                     placeItems: 'center',
-                    color: '#fff',
+                    color: 'var(--surface-color)',
                     fontWeight: 800,
                   }}
                 >
@@ -2111,7 +2111,7 @@ function ToggleChip({ active, onToggle }: { active: boolean; onToggle: () => voi
           width: 20,
           height: 20,
           borderRadius: '50%',
-          background: '#fff',
+          background: 'var(--events-card-bg)',
           display: 'block',
           transform: active ? 'translateX(18px)' : 'translateX(0)',
           transition: 'transform 160ms ease',
@@ -2124,7 +2124,7 @@ function ToggleChip({ active, onToggle }: { active: boolean; onToggle: () => voi
 const panelStyle: React.CSSProperties = {
   padding: 18,
   borderRadius: 20,
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   border: '1px solid rgba(148,163,184,0.18)',
   boxShadow: '0 14px 30px rgba(16,36,42,0.05)',
 };
@@ -2150,7 +2150,7 @@ const fieldStyle: React.CSSProperties = {
   fontSize: '0.92rem',
   outline: 'none',
   color: '#111827',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
 };
 
 const labelStyle: React.CSSProperties = {
@@ -2167,7 +2167,7 @@ const searchShellStyle: React.CSSProperties = {
   gap: 10,
   borderRadius: 12,
   border: '1px solid rgba(148,163,184,0.18)',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   padding: '0 12px',
   minHeight: 42,
 };
@@ -2186,7 +2186,7 @@ const selectStyle: React.CSSProperties = {
   width: '100%',
   borderRadius: 10,
   border: '1px solid rgba(148,163,184,0.18)',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   color: '#475569',
   padding: '0 10px',
   fontWeight: 600,
@@ -2201,7 +2201,7 @@ const listRowStyle: React.CSSProperties = {
   flexWrap: 'wrap',
   padding: '14px 16px',
   borderRadius: 18,
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   border: '1px solid rgba(148,163,184,0.18)',
 };
 
@@ -2215,7 +2215,7 @@ const iconActionButtonStyle: React.CSSProperties = {
   height: 40,
   borderRadius: 12,
   border: '1px solid rgba(148,163,184,0.18)',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   color: '#64748b',
   display: 'grid',
   placeItems: 'center',
@@ -2224,7 +2224,7 @@ const iconActionButtonStyle: React.CSSProperties = {
 
 const verifyButtonStyle: React.CSSProperties = {
   border: '1px solid rgba(245,158,11,0.4)',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   color: '#d97706',
   fontWeight: 700,
   borderRadius: 10,
@@ -2248,7 +2248,7 @@ const metricPillStyle: React.CSSProperties = {
 const ghostButtonStyle: React.CSSProperties = {
   borderRadius: 10,
   border: '1px solid rgba(148,163,184,0.18)',
-  background: '#fff',
+  background: 'var(--events-card-bg)',
   color: '#64748b',
   fontWeight: 700,
   padding: '8px 11px',
@@ -2318,7 +2318,7 @@ const tagPillStyle: React.CSSProperties = {
 function billingChipStyle(active: boolean): React.CSSProperties {
   return {
     border: 'none',
-    background: active ? '#fff' : 'transparent',
+    background: active ? 'var(--events-card-bg)' : 'transparent',
     color: active ? '#111827' : '#64748b',
     borderRadius: 10,
     padding: '7px 10px',
@@ -2332,7 +2332,7 @@ function statusToggleStyle(active: boolean): React.CSSProperties {
   return {
     borderRadius: 12,
     border: '1px solid rgba(148,163,184,0.18)',
-    background: active ? 'rgba(34,197,94,0.12)' : '#fff',
+    background: active ? 'rgba(34,197,94,0.12)' : 'var(--events-card-bg)',
     color: active ? '#166534' : '#64748b',
     fontWeight: 700,
     padding: '8px 11px',

@@ -1,4 +1,4 @@
-// File: D:\lumaevent\singapore\src\app\api\[...path]\route.ts
+// File: D:\version\singapore\src\app\api\[...path]\route.ts
 import * as entry from '../../../../../src/app/api/[...path]/route.js'
 import type { NextRequest } from 'next/server.js'
 

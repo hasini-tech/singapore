@@ -28,7 +28,7 @@ const iconButtonStyle: React.CSSProperties = {
   height: '40px',
   borderRadius: '12px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.9)',
+  background: 'var(--surface-color)',
   color: 'var(--text-secondary)',
   display: 'grid',
   placeItems: 'center',
@@ -36,7 +36,12 @@ const iconButtonStyle: React.CSSProperties = {
   boxShadow: '0 10px 20px rgba(16,36,42,0.05)',
 };
 
-const Navbar = () => {
+type NavbarProps = {
+  className?: string;
+  style?: React.CSSProperties;
+};
+
+const Navbar = ({ className, style }: NavbarProps = {}) => {
   const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
@@ -54,14 +59,16 @@ const Navbar = () => {
 
   return (
     <nav
+      className={className}
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,
         padding: '12px 0',
         backdropFilter: 'blur(20px)',
-        background: 'rgba(255, 255, 255, 0.9)',
+        background: 'var(--surface-color)',
         borderBottom: '1px solid var(--border-color)',
+        ...style,
       }}
     >
       <div
@@ -73,49 +80,16 @@ const Navbar = () => {
             gap: '16px',
           }}
         >
-        <Link
-          href="/"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            minWidth: 'fit-content',
-          }}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+
           <div
+            className="desktop-menu"
             style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, var(--primary-color), var(--teal-700))',
-              color: '#fff',
-              display: 'grid',
-              placeItems: 'center',
-              fontWeight: 800,
-              boxShadow: '0 14px 24px rgba(14,118,120,0.18)',
+              display: 'none',
+              alignItems: 'center',
+              gap: '16px',
             }}
           >
-            E
-          </div>
-          <div style={{ display: 'grid', gap: '2px' }}>
-            <span style={{ fontSize: '0.98rem', fontWeight: 800, letterSpacing: '-0.03em' }}>Evently</span>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)', fontWeight: 700 }}>
-              Events made simple
-            </span>
-          </div>
-        </Link>
-
-        <div
-          className="desktop-menu"
-          style={{
-            display: 'none',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            flex: 1,
-            gap: '16px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginLeft: 'auto' }}>
             <Link href={routes.events} style={linkStyle}>
               <Ticket size={18} strokeWidth={2} />
               Events
@@ -128,21 +102,24 @@ const Navbar = () => {
               <CalendarRange size={18} strokeWidth={2} />
               Calendars
             </Link>
-            <button onClick={handleCreateClick} className="primary-button" style={{ minHeight: '40px' }}>
-              <CalendarPlus2 size={18} />
-              Create Event
-            </button>
           </div>
         </div>
 
-        <button
-          className="mobile-toggle"
-          onClick={() => setIsMenuOpen((current) => !current)}
-          style={iconButtonStyle}
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-        >
-          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <button onClick={handleCreateClick} className="primary-button desktop-menu" style={{ minHeight: '40px', display: 'none' }}>
+            <CalendarPlus2 size={18} />
+            Create Event
+          </button>
+
+          <button
+            className="mobile-toggle"
+            onClick={() => setIsMenuOpen((current) => !current)}
+            style={iconButtonStyle}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       <style
@@ -195,7 +172,7 @@ const mobileLinkStyle: React.CSSProperties = {
   padding: '12px 14px',
   borderRadius: '14px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.92)',
+  background: 'var(--surface-color)',
   color: 'var(--text-primary)',
   fontWeight: 700,
   display: 'flex',

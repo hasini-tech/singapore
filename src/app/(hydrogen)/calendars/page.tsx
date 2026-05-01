@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
+import { useTheme } from 'next-themes';
 import {
   ArrowRight,
   CalendarDays,
@@ -16,9 +17,63 @@ import {
   lumaListPageFontStack,
 } from '@/config/luma-page-theme';
 import { routes } from '@/config/routes';
+import { useMedia } from '@/hooks/use-media';
 import api from '@/lib/api';
 
-const C = lumaListPageColors;
+type CalendarPageColors = Record<keyof typeof lumaListPageColors, string>;
+
+const lumaListPageDarkColors: CalendarPageColors = {
+  ...lumaListPageColors,
+  bg: '#070b0f',
+  bgAlt: '#0b1117',
+  bgCanvas: '#090f14',
+  text: '#e5edf4',
+  textStrong: '#f7fafc',
+  textMuted: '#a7b4c3',
+  textMutedStrong: '#cbd5e1',
+  textSoft: '#9aa8b7',
+  textSubtle: '#7b8898',
+  textTertiary: '#8b98aa',
+  surface: '#0d151c',
+  surfaceRaised: '#111b24',
+  surfaceSoft: '#17222c',
+  surfaceHover: '#1d2a36',
+  border: '#263644',
+  borderSoft: '#223240',
+  borderWarm: '#244147',
+  borderDashed: '#36515d',
+  borderCard: '#2a3b49',
+  borderActive: '#22a6aa',
+  strong: '#f8fafc',
+  strongForeground: '#071013',
+  accent: '#45c5c9',
+  accentStrong: '#6bd8db',
+  accentSoft: 'rgba(69, 197, 201, 0.14)',
+  accentMuted: '#64d0d3',
+  accentGradientFrom: '#102b31',
+  accentGradientTo: '#0f242c',
+  success: '#2db7bb',
+  successSoft: 'rgba(45, 183, 187, 0.16)',
+  secondary: '#4fcbd0',
+  secondarySoft: 'rgba(79, 203, 208, 0.16)',
+  rose: '#fb7185',
+  roseSoft: 'rgba(251, 113, 133, 0.14)',
+  danger: '#f87171',
+  dangerSoft: 'rgba(248, 113, 113, 0.14)',
+  overlay: 'rgba(0, 0, 0, 0.38)',
+  toolbar: 'rgba(13, 21, 28, 0.92)',
+  toolbarStrong: 'rgba(17, 27, 36, 0.96)',
+  toolbarBorder: 'rgba(148, 163, 184, 0.20)',
+  shadowPanel: '0 18px 44px rgba(0, 0, 0, 0.28)',
+  shadowCard: '0 16px 36px rgba(0, 0, 0, 0.24)',
+  shadowCardActive: '0 22px 44px rgba(0, 0, 0, 0.34)',
+  shadowButton: '0 16px 28px rgba(45, 183, 187, 0.22)',
+  shadowDrawer: '-24px 0 80px rgba(0, 0, 0, 0.42)',
+  drawerScrim: 'rgba(3, 7, 10, 0.72)',
+  drawerSurface: 'rgba(13, 21, 28, 0.98)',
+  drawerToolbar: 'rgba(17, 27, 36, 0.94)',
+  drawerToolbarBorder: '#223240',
+};
 
 type OwnerCalendar = {
   id: string;
@@ -42,12 +97,12 @@ function formatCountLabel(
   return `${value} ${value === 1 ? singular : plural}`;
 }
 
-function getTintColor(value?: string) {
+function getTintColor(value: string | undefined, colors: CalendarPageColors) {
   const next = value?.trim();
-  return next || C.success;
+  return next || colors.success;
 }
 
-function EmptyState() {
+function EmptyState({ colors: C }: { colors: CalendarPageColors }) {
   return (
     <div
       style={{
@@ -81,7 +136,7 @@ function EmptyState() {
       </p>
       <Link
         href={routes.calendarsCreate}
-        style={{ ...createButtonStyle, marginTop: 18 }}
+        style={{ ...getCreateButtonStyle(C), marginTop: 18 }}
       >
         Create your first calendar
         <ArrowRight size={15} />
@@ -91,6 +146,12 @@ function EmptyState() {
 }
 
 export default function CalendarsPage() {
+  const isMobile = useMedia('(max-width: 768px)', false);
+  const { resolvedTheme, theme } = useTheme();
+  const isDarkTheme = (resolvedTheme ?? theme) === 'dark';
+  const C: CalendarPageColors = isDarkTheme
+    ? lumaListPageDarkColors
+    : lumaListPageColors;
   const [calendars, setCalendars] = useState<OwnerCalendar[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -129,83 +190,40 @@ export default function CalendarsPage() {
     <main
       style={{
         minHeight: '100vh',
-        background: `radial-gradient(circle at top, rgba(232, 246, 247, 0.65), transparent 38%), ${C.bg}`,
+        background:
+          isDarkTheme
+            ? 'linear-gradient(180deg, rgba(7,11,15,0.96) 0%, rgba(11,17,23,0.98) 42%, #090f14 100%)'
+            : 'linear-gradient(180deg, rgba(247,250,252,0.72) 0%, rgba(255,255,255,0.96) 30%, #f8fbfd 100%)',
         color: C.text,
         fontFamily: lumaListPageFontStack,
       }}
     >
-      <header
+      <section
         style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-          borderBottom: `1px solid ${C.toolbarBorder}`,
-          background: C.toolbarStrong,
-          backdropFilter: 'blur(14px)',
-          WebkitBackdropFilter: 'blur(14px)',
+          maxWidth: 1180,
+          margin: '0 auto',
+          padding: isMobile ? '20px 16px 56px' : '30px 20px 84px',
         }}
       >
         <div
           style={{
-            maxWidth: 1180,
-            margin: '0 auto',
-            padding: '14px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '16px',
-            flexWrap: 'wrap',
+            display: 'grid',
+            gap: isMobile ? '18px' : '24px',
+            borderRadius: isMobile ? '24px' : '30px',
+            border: `1px solid ${C.borderSoft}`,
+            background:
+              isDarkTheme
+                ? 'radial-gradient(circle at top, rgba(22,70,76,0.48), rgba(13,21,28,0.98) 34%, rgba(9,15,20,0.98) 100%)'
+                : 'radial-gradient(circle at top, rgba(226,242,245,0.9), rgba(255,255,255,0.98) 34%, rgba(248,251,253,0.98) 100%)',
+            padding: isMobile ? '18px' : '20px',
+            boxShadow: C.shadowPanel,
           }}
         >
           <div
             style={{
               display: 'flex',
-              gap: '16px',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-            }}
-          >
-            <div
-              style={{
-                width: 30,
-                height: 30,
-                borderRadius: '999px',
-                background: `linear-gradient(135deg, ${C.accentGradientFrom}, ${C.accentGradientTo})`,
-                display: 'grid',
-                placeItems: 'center',
-                color: C.accentMuted,
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.8)',
-              }}
-            >
-              <CalendarDays size={16} />
-            </div>
-            <Link href={routes.luma.events} style={navStyle}>
-              Events
-            </Link>
-            <Link href={routes.calendars} style={activeNavStyle}>
-              Calendars
-            </Link>
-            <Link href={routes.discover} style={navStyle}>
-              Discover
-            </Link>
-          </div>
-
-          <Link href={routes.calendarsCreate} style={createButtonStyle}>
-            Create Calendar
-            <ArrowRight size={15} />
-          </Link>
-        </div>
-      </header>
-
-      <section
-        style={{ maxWidth: 1180, margin: '0 auto', padding: '30px 20px 84px' }}
-      >
-        <div style={{ display: 'grid', gap: '24px' }}>
-          <div
-            style={{
-              display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'flex-end',
+              alignItems: isMobile ? 'stretch' : 'flex-end',
               gap: '18px',
               flexWrap: 'wrap',
             }}
@@ -257,14 +275,24 @@ export default function CalendarsPage() {
                 </p>
               </div>
             </div>
+
+            {isMobile ? (
+              <Link href={routes.calendarsCreate} style={getCreateButtonStyle(C)}>
+                Create Calendar
+                <ArrowRight size={15} />
+              </Link>
+            ) : null}
           </div>
 
           <section
             style={{
-              borderRadius: '30px',
+              borderRadius: isMobile ? '24px' : '30px',
               border: `1px solid ${C.borderSoft}`,
-              background: `linear-gradient(180deg, ${C.surface} 0%, ${C.bgAlt} 100%)`,
-              padding: '28px',
+              background:
+                isDarkTheme
+                  ? 'linear-gradient(180deg, rgba(17,27,36,0.98) 0%, rgba(13,21,28,0.96) 100%)'
+                  : 'linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(247,250,252,0.96) 100%)',
+              padding: isMobile ? '20px' : '28px',
               boxShadow: C.shadowPanel,
             }}
           >
@@ -317,10 +345,10 @@ export default function CalendarsPage() {
 
           <section
             style={{
-              borderRadius: '32px',
+              borderRadius: isMobile ? '24px' : '32px',
               border: `1px solid ${C.borderSoft}`,
               background: C.surface,
-              padding: '26px',
+              padding: isMobile ? '18px' : '26px',
               boxShadow: C.shadowPanel,
             }}
           >
@@ -336,29 +364,31 @@ export default function CalendarsPage() {
                 <Loader2 className="animate-spin" size={36} />
               </div>
             ) : calendars.length === 0 ? (
-              <EmptyState />
+              <EmptyState colors={C} />
             ) : (
               <div
                 style={{
                   display: 'grid',
-                  gap: '18px',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: isMobile ? '14px' : '18px',
+                  gridTemplateColumns: isMobile
+                    ? 'minmax(0, 1fr)'
+                    : 'repeat(auto-fit, minmax(280px, 1fr))',
                 }}
               >
                 {calendars.map((calendar) => {
-                  const tint = getTintColor(calendar.tint_color);
+                  const tint = getTintColor(calendar.tint_color, C);
 
                   return (
                     <article
                       key={calendar.id}
                       style={{
-                        borderRadius: '28px',
+                        borderRadius: isMobile ? '22px' : '28px',
                         border: `1px solid ${C.borderCard}`,
                         background: C.surfaceRaised,
-                        padding: '22px',
+                        padding: isMobile ? '18px' : '22px',
                         boxShadow: C.shadowCard,
                         display: 'grid',
-                        gap: '18px',
+                        gap: isMobile ? '14px' : '18px',
                       }}
                     >
                       <div
@@ -430,16 +460,17 @@ export default function CalendarsPage() {
                         style={{
                           display: 'grid',
                           gap: '10px',
-                          gridTemplateColumns:
-                            'repeat(auto-fit, minmax(150px, 1fr))',
+                          gridTemplateColumns: isMobile
+                            ? 'minmax(0, 1fr)'
+                            : 'repeat(auto-fit, minmax(150px, 1fr))',
                         }}
                       >
-                        <div style={statCardStyle}>
-                          <div style={statLabelStyle}>
+                        <div style={getStatCardStyle(C)}>
+                          <div style={getStatLabelStyle(C)}>
                             <Users size={15} />
                             Audience
                           </div>
-                          <div style={statValueStyle}>
+                          <div style={getStatValueStyle(C)}>
                             {formatCountLabel(
                               calendar.subscriber_count,
                               'subscriber'
@@ -447,18 +478,18 @@ export default function CalendarsPage() {
                           </div>
                         </div>
 
-                        <div style={statCardStyle}>
-                          <div style={statLabelStyle}>
+                        <div style={getStatCardStyle(C)}>
+                          <div style={getStatLabelStyle(C)}>
                             <CalendarDays size={15} />
                             Events
                           </div>
-                          <div style={statValueStyle}>
+                          <div style={getStatValueStyle(C)}>
                             {formatCountLabel(calendar.event_count, 'event')}
                           </div>
                         </div>
 
-                        <div style={statCardStyle}>
-                          <div style={statLabelStyle}>
+                        <div style={getStatCardStyle(C)}>
+                          <div style={getStatLabelStyle(C)}>
                             {calendar.location_scope === 'city' ? (
                               <MapPin size={15} />
                             ) : (
@@ -466,7 +497,7 @@ export default function CalendarsPage() {
                             )}
                             Scope
                           </div>
-                          <div style={statValueStyle}>
+                          <div style={getStatValueStyle(C)}>
                             {calendar.location_scope === 'city'
                               ? calendar.city || 'City'
                               : 'Global'}
@@ -477,10 +508,11 @@ export default function CalendarsPage() {
                       <div
                         style={{
                           display: 'flex',
-                          alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: '12px',
                           flexWrap: 'wrap',
+                          flexDirection: isMobile ? 'column' : 'row',
+                          alignItems: isMobile ? 'stretch' : 'center',
                         }}
                       >
                         <div
@@ -498,7 +530,10 @@ export default function CalendarsPage() {
 
                         <Link
                           href={`/calendars/${calendar.slug}`}
-                          style={secondaryActionStyle}
+                          style={{
+                            ...getSecondaryActionStyle(C),
+                            width: isMobile ? '100%' : 'auto',
+                          }}
                         >
                           View calendar
                           <ArrowRight size={15} />
@@ -516,18 +551,8 @@ export default function CalendarsPage() {
   );
 }
 
-const navStyle: CSSProperties = {
-  color: C.textSoft,
-  textDecoration: 'none',
-  fontWeight: 700,
-};
-
-const activeNavStyle: CSSProperties = {
-  ...navStyle,
-  color: C.textStrong,
-};
-
-const createButtonStyle: CSSProperties = {
+function getCreateButtonStyle(C: CalendarPageColors): CSSProperties {
+  return {
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -539,9 +564,12 @@ const createButtonStyle: CSSProperties = {
   textDecoration: 'none',
   fontWeight: 700,
   boxShadow: C.shadowButton,
-};
+  width: 'fit-content',
+  };
+}
 
-const secondaryActionStyle: CSSProperties = {
+function getSecondaryActionStyle(C: CalendarPageColors): CSSProperties {
+  return {
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -553,30 +581,37 @@ const secondaryActionStyle: CSSProperties = {
   border: `1px solid ${C.strong}`,
   textDecoration: 'none',
   fontWeight: 700,
-};
+  };
+}
 
-const statCardStyle: CSSProperties = {
-  borderRadius: '18px',
-  border: `1px solid ${C.borderSoft}`,
-  background: C.surfaceSoft,
-  padding: '14px 16px',
-};
+function getStatCardStyle(C: CalendarPageColors): CSSProperties {
+  return {
+    borderRadius: '18px',
+    border: `1px solid ${C.borderSoft}`,
+    background: C.surfaceSoft,
+    padding: '14px 16px',
+  };
+}
 
-const statLabelStyle: CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '7px',
-  fontSize: '0.78rem',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
-  fontWeight: 800,
-  color: C.accentMuted,
-};
+function getStatLabelStyle(C: CalendarPageColors): CSSProperties {
+  return {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '7px',
+    fontSize: '0.78rem',
+    textTransform: 'uppercase',
+    letterSpacing: '0.08em',
+    fontWeight: 800,
+    color: C.accentMuted,
+  };
+}
 
-const statValueStyle: CSSProperties = {
-  marginTop: '8px',
-  fontSize: '1rem',
-  fontWeight: 700,
-  color: C.text,
-  lineHeight: 1.5,
-};
+function getStatValueStyle(C: CalendarPageColors): CSSProperties {
+  return {
+    marginTop: '8px',
+    fontSize: '1rem',
+    fontWeight: 700,
+    color: C.text,
+    lineHeight: 1.5,
+  };
+}

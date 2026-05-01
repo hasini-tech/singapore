@@ -46,9 +46,9 @@
     /* ----------------------------------- */
     /* primary/brand colors */
     /* ----------------------------------- */
-    --primary-lighter: 26 138 143; /* #1A8A8F */
-    --primary-default: 15 115 119; /* #0F7377 */
-    --primary-dark: 10 90 94; /* #0A5A5E */
+    --primary-lighter: 13 148 136; /* #0d9488 */
+    --primary-default: 15 118 110; /* #0f766e */
+    --primary-dark: 17 94 89; /* #115e59 */
     --primary-foreground: 255 255 255; /* #ffffff */
 
     /* ----------------------------------- */
@@ -91,7 +91,8 @@
   }
 
   /* dark theme */
-  [data-theme='dark'] {
+  :root.dark,
+  :root[data-theme='dark'] {
     /*
       - gray/natural color shades for texts, borders and disabled elements.
       - If required we can use as background too.
@@ -163,6 +164,11 @@
     /* ----------------------------------- */
     --green-lighter: 3 48 22; /* #033016 */
     --green-dark: 185 249 207; /* #b9f9cf */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --border-strong: rgba(148, 163, 184, 0.4);
     --primary-soft: rgba(15, 115, 119, 0.24);
     --teal-050: rgba(15, 115, 119, 0.2);
     --surface-color: rgba(15, 23, 42, 0.94);
@@ -505,8 +511,8 @@ select:-webkit-autofill:focus {
 }
 
 :root {
-  --primary-color: #0f7377;
-  --teal-700: #0a5a5e;
+  --primary-color: #0f766e;
+  --teal-700: #115e59;
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --text-tertiary: #94a3b8;

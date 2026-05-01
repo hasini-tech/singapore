@@ -17,6 +17,7 @@ import {
   Star,
   type LucideIcon,
 } from 'lucide-react';
+import { routes } from '@/config/routes';
 import api from '@/lib/api';
 import { DEFAULT_EVENT_COVER } from '@/lib/defaults';
 import { useMedia } from '@/hooks/use-media';
@@ -552,7 +553,7 @@ export default function DiscoverPageClient() {
       style={{
         minHeight: '100vh',
         background:
-          'radial-gradient(circle at 8% 12%, rgba(14,118,120,0.14), transparent 24%), radial-gradient(circle at 92% 8%, rgba(255,193,138,0.18), transparent 22%), linear-gradient(180deg, #ffffff 0%, #f5fbfb 100%)',
+          'var(--events-page-bg)',
       }}
     >
       <section
@@ -1227,7 +1228,7 @@ const topActionButtonStyle: React.CSSProperties = {
   border: '1px solid var(--border-color)',
   borderRadius: '14px',
   padding: '12px 16px',
-  background: 'rgba(255,255,255,0.92)',
+  background: 'var(--surface-color)',
   color: 'var(--text-primary)',
   fontWeight: 700,
   fontSize: '0.96rem',
@@ -1243,7 +1244,7 @@ const searchPanelStyle: React.CSSProperties = {
   minHeight: '56px',
   borderRadius: '16px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.94)',
+  background: 'var(--surface-color)',
   boxShadow: 'var(--shadow-card)',
 };
 
@@ -1264,7 +1265,7 @@ const statCardStyle: React.CSSProperties = {
   borderRadius: '20px',
   padding: '16px 18px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.92)',
+  background: 'var(--surface-color)',
   boxShadow: 'var(--shadow-card)',
 };
 
@@ -1316,7 +1317,7 @@ const clearButtonStyle: React.CSSProperties = {
   border: '1px solid var(--border-color)',
   borderRadius: '12px',
   padding: '10px 14px',
-  background: 'rgba(255,255,255,0.9)',
+  background: 'var(--surface-color)',
   color: 'var(--text-primary)',
   fontWeight: 700,
   cursor: 'pointer',
@@ -1327,7 +1328,7 @@ const categoryCardStyle: React.CSSProperties = {
   padding: '20px',
   display: 'grid',
   gap: '16px',
-  background: 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,251,251,0.96))',
+  background: 'var(--surface-panel-bg)',
   textAlign: 'left',
   cursor: 'pointer',
 };
@@ -1348,7 +1349,7 @@ const emptySpotlightStyle: React.CSSProperties = {
   textAlign: 'center',
   padding: '20px',
   gap: '14px',
-  background: 'linear-gradient(135deg, rgba(14,118,120,0.08), rgba(255,255,255,0.98))',
+  background: 'var(--surface-panel-bg-accent)',
   borderRadius: '24px',
 };
 
@@ -1405,7 +1406,7 @@ const imageBadgeStyle: React.CSSProperties = {
   gap: '8px',
   padding: '8px 11px',
   borderRadius: '999px',
-  background: 'rgba(255,255,255,0.88)',
+  background: 'var(--events-tabs-shell-bg)',
   color: 'var(--text-primary)',
   fontWeight: 700,
   fontSize: '0.78rem',
@@ -1457,7 +1458,7 @@ const emptyStateStyle: React.CSSProperties = {
   display: 'grid',
   placeItems: 'center',
   gap: '14px',
-  background: 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,251,251,0.96))',
+  background: 'var(--surface-panel-bg)',
 };
 
 const followButtonStyle: React.CSSProperties = {
@@ -1487,7 +1488,7 @@ const openCollectionButtonStyle: React.CSSProperties = {
   padding: '0 16px',
   borderRadius: '12px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.94)',
+  background: 'var(--surface-color)',
   color: 'var(--text-primary)',
   fontWeight: 700,
   fontSize: '0.96rem',
@@ -1501,7 +1502,7 @@ const localInfoPillStyle: React.CSSProperties = {
   padding: '10px 14px',
   borderRadius: '999px',
   border: '1px solid var(--border-color)',
-  background: 'rgba(255,255,255,0.92)',
+  background: 'var(--surface-color)',
   color: 'var(--text-secondary)',
   fontWeight: 700,
   fontSize: '0.9rem',

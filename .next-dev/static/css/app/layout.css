@@ -2009,9 +2009,9 @@ input:where([type='file']):focus{
     /* ----------------------------------- */
     /* primary/brand colors */
     /* ----------------------------------- */
-    --primary-lighter: 26 138 143; /* #1A8A8F */
-    --primary-default: 15 115 119; /* #0F7377 */
-    --primary-dark: 10 90 94; /* #0A5A5E */
+    --primary-lighter: 13 148 136; /* #0d9488 */
+    --primary-default: 15 118 110; /* #0f766e */
+    --primary-dark: 17 94 89; /* #115e59 */
     --primary-foreground: 255 255 255; /* #ffffff */
 
     /* ----------------------------------- */
@@ -2055,7 +2055,8 @@ input:where([type='file']):focus{
 
 /* dark theme */
 
-[data-theme='dark'] {
+:root.dark,
+  :root[data-theme='dark'] {
     /*
       - gray/natural color shades for texts, borders and disabled elements.
       - If required we can use as background too.
@@ -2127,6 +2128,11 @@ input:where([type='file']):focus{
     /* ----------------------------------- */
     --green-lighter: 3 48 22; /* #033016 */
     --green-dark: 185 249 207; /* #b9f9cf */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --border-strong: rgba(148, 163, 184, 0.4);
     --primary-soft: rgba(15, 115, 119, 0.24);
     --teal-050: rgba(15, 115, 119, 0.2);
     --surface-color: rgba(15, 23, 42, 0.94);
@@ -3459,6 +3465,9 @@ q{
 }
 .-mb-48{
   margin-bottom: -12rem;
+}
+.-mb-6{
+  margin-bottom: -1.5rem;
 }
 .-mb-7{
   margin-bottom: -1.75rem;
@@ -9771,8 +9780,8 @@ select:-webkit-autofill:focus {
 }
 
 :root {
-  --primary-color: #0f7377;
-  --teal-700: #0a5a5e;
+  --primary-color: #0f766e;
+  --teal-700: #115e59;
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --text-tertiary: #94a3b8;
@@ -19134,6 +19143,10 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
     margin-bottom: 0.25rem;
   }
 
+  .lg\:-mb-8{
+    margin-bottom: -2rem;
+  }
+
   .lg\:-mt-1{
     margin-top: -0.25rem;
   }
@@ -19942,12 +19955,12 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
     margin-inline-end: -2rem;
   }
 
-  .xl\:-ms-1{
-    margin-inline-start: -0.25rem;
+  .xl\:-ml-3{
+    margin-left: -0.75rem;
   }
 
-  .xl\:-ms-1\.5{
-    margin-inline-start: -0.375rem;
+  .xl\:-ms-1{
+    margin-inline-start: -0.25rem;
   }
 
   .xl\:-ms-3{
@@ -19996,6 +20009,10 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
 
   .xl\:ms-\[270px\]{
     margin-inline-start: 270px;
+  }
+
+  .xl\:ms-\[284px\]{
+    margin-inline-start: 284px;
   }
 
   .xl\:ms-\[88px\]{
@@ -20128,6 +20145,10 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
 
   .xl\:w-\[calc\(100\%-270px\)\]{
     width: calc(100% - 270px);
+  }
+
+  .xl\:w-\[calc\(100\%-284px\)\]{
+    width: calc(100% - 284px);
   }
 
   .xl\:w-\[calc\(100\%_-_220px\)\]{
@@ -20683,8 +20704,8 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
     margin-bottom: 0.5rem;
   }
 
-  .\32xl\:-ms-0{
-    margin-inline-start: -0px;
+  .\32xl\:-ml-6{
+    margin-left: -1.5rem;
   }
 
   .\32xl\:-ms-6{
@@ -20725,6 +20746,10 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
 
   .\32xl\:ms-72{
     margin-inline-start: 18rem;
+  }
+
+  .\32xl\:ms-\[308px\]{
+    margin-inline-start: 308px;
   }
 
   .\32xl\:mt-4{
@@ -20825,6 +20850,10 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
 
   .\32xl\:w-\[calc\(100\%-288px\)\]{
     width: calc(100% - 288px);
+  }
+
+  .\32xl\:w-\[calc\(100\%-308px\)\]{
+    width: calc(100% - 308px);
   }
 
   .\32xl\:w-\[calc\(100\%_-_340px\)\]{
@@ -21170,6 +21199,14 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
     margin-top: 0.5rem !important;
   }
 
+  .\33xl\:-ml-6{
+    margin-left: -1.5rem;
+  }
+
+  .\33xl\:-mr-8{
+    margin-right: -2rem;
+  }
+
   .\33xl\:-ms-2{
     margin-inline-start: -0.5rem;
   }
@@ -21399,6 +21436,18 @@ body.hide-nav main.react-calendar__month-view__days__day.min-h-screen.flex-grow 
   .\34xl\:my-0{
     margin-top: 0px;
     margin-bottom: 0px;
+  }
+
+  .\34xl\:-mb-9{
+    margin-bottom: -2.25rem;
+  }
+
+  .\34xl\:-ml-9{
+    margin-left: -2.25rem;
+  }
+
+  .\34xl\:-mr-10{
+    margin-right: -2.5rem;
   }
 
   .\34xl\:-ms-2{

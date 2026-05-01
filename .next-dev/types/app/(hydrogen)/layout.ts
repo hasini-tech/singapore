@@ -1,4 +1,4 @@
-// File: D:\lumaevent\singapore\src\app\(hydrogen)\layout.tsx
+// File: D:\version\singapore\src\app\(hydrogen)\layout.tsx
 import * as entry from '../../../../src/app/(hydrogen)/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

@@ -5,21 +5,16 @@
       "static/chunks/main-app.js",
       "static/chunks/app/api/auth/[...nextauth]/route.js"
     ],
-    "/not-found": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/not-found.js"
-    ],
-    "/_not-found/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
-    ],
     "/layout": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
+    ],
+    "/not-found": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/not-found.js"
     ],
     "/(hydrogen)/layout": [
       "static/chunks/webpack.js",
@@ -36,20 +31,30 @@
       "static/chunks/main-app.js",
       "static/chunks/app/api/[...path]/route.js"
     ],
-    "/(hydrogen)/calendars/[slug]/page": [
+    "/(hydrogen)/events/browse/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(hydrogen)/calendars/[slug]/page.js"
+      "static/chunks/app/(hydrogen)/events/browse/page.js"
     ],
-    "/(hydrogen)/luma/events/page": [
+    "/_not-found/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(hydrogen)/luma/events/page.js"
+      "static/chunks/app/_not-found/page.js"
     ],
-    "/(hydrogen)/discover/page": [
+    "/(hydrogen)/events/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(hydrogen)/discover/page.js"
+      "static/chunks/app/(hydrogen)/events/page.js"
+    ],
+    "/(hydrogen)/events/[slug]/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(hydrogen)/events/[slug]/page.js"
+    ],
+    "/(hydrogen)/manage/[slug]/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(hydrogen)/manage/[slug]/page.js"
     ]
   }
 }

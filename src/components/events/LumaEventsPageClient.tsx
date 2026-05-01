@@ -363,7 +363,7 @@ function EmptyState({ filter }: { filter: EventFilter }) {
   return (
     <div
       style={{
-        background: '#ffffff',
+        background: 'var(--events-card-bg)',
         border: '1px dashed #d9d3ca',
         borderRadius: '26px',
         padding: '48px 24px',
@@ -411,7 +411,7 @@ function AttendeeAvatar({
         height: 28,
         borderRadius: '999px',
         objectFit: 'cover',
-        border: '2px solid #fff',
+        border: '2px solid var(--surface-color)',
         marginLeft: index === 0 ? 0 : -8,
         boxShadow: '0 4px 10px rgba(15,23,42,0.08)',
       }}
@@ -429,7 +429,7 @@ function AttendeeAvatar({
         color: '#7d2043',
         fontSize: '0.72rem',
         fontWeight: 700,
-        border: '2px solid #fff',
+        border: '2px solid var(--surface-color)',
         marginLeft: index === 0 ? 0 : -8,
         boxShadow: '0 4px 10px rgba(15,23,42,0.08)',
       }}
@@ -603,7 +603,7 @@ function EventDetailDrawer({
                 marginTop: '8px',
                 borderRadius: '18px',
                 border: '1px solid #f3c4cf',
-                background: '#fff1f4',
+                background: 'var(--events-error-bg)',
                 color: '#b4235d',
                 fontWeight: 700,
                 padding: '16px',
