@@ -615,3 +615,26 @@ function getStatValueStyle(C: CalendarPageColors): CSSProperties {
     lineHeight: 1.5,
   };
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
