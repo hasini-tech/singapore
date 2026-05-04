@@ -1,10 +1,1 @@
-{
-  "/api/[...path]/route": "app/api/[...path]/route.js",
-  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
-  "/_not-found/page": "app/_not-found/page.js",
-  "/(hydrogen)/events/browse/page": "app/(hydrogen)/events/browse/page.js",
-  "/(hydrogen)/events/page": "app/(hydrogen)/events/page.js",
-  "/(hydrogen)/calendars/page": "app/(hydrogen)/calendars/page.js",
-  "/(hydrogen)/events/[slug]/page": "app/(hydrogen)/events/[slug]/page.js",
-  "/(hydrogen)/manage/[slug]/page": "app/(hydrogen)/manage/[slug]/page.js"
-}
+{}

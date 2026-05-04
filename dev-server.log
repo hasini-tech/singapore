@@ -1,5 +1,10 @@
 
 > iso@7.6.2 dev
-> next dev -p 3000
+> next dev
 
-[?25h
+   ▲ Next.js 15.5.12
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.4:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.6s
