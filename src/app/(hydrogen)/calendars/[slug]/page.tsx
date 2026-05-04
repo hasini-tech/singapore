@@ -18,3 +18,22 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
 
   return <CalendarDetailPageClient slug={slug} />;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
